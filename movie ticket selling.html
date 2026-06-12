@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Ticket Booking Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* Header */
+header{
+    background:#111827;
+    padding:20px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+    color:#facc15;
+    font-size:40px;
+}
+
+/* Sections */
+section{
+    padding:40px 8%;
+}
+
+h2{
+    color:#facc15;
+    margin-bottom:25px;
+}
+
+/* Movies */
+.movies{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.movie-card{
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(255,255,255,0.1);
+    transition:0.4s;
+}
+
+.movie-card:hover{
+    transform:translateY(-8px);
+}
+
+.movie-card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+}
+
+.movie-info{
+    padding:20px;
+}
+
+.movie-info h3{
+    color:#facc15;
+    margin-bottom:10px;
+}
+
+.rating{
+    color:gold;
+    margin-top:10px;
+}
+
+/* Booking Form */
+.booking{
+    max-width:700px;
+    background:#1e293b;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+}
+
+.booking label{
+    display:block;
+    margin-top:18px;
+}
+
+.booking input,
+.booking select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:25px;
+    background:#facc15;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:orange;
+}
+
+#result{
+    margin-top:20px;
+    color:#22c55e;
+    font-size:20px;
+}
+
+footer{
+    background:#111827;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 Movie Ticket Booking Website</h1>
+</header>
+
+<!-- Ongoing Movies -->
+<section>
+
+<h2>🔥 Ongoing Movies</h2>
+
+<div class="movies">
+
+<div class="movie-card">
+<img src="pushpa2.jpeg">
+<div class="movie-info">
+<h3>Pushpa 2</h3>
+<p>
+Action thriller starring Allu Arjun as Pushpa Raj.
+</p>
+<div class="rating">⭐ 4.9/5</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="stree2.jpeg">
+<div class="movie-info">
+<h3>Stree 2</h3>
+<p>
+Horror-comedy featuring Rajkummar Rao and Shraddha Kapoor.
+</p>
+<div class="rating">⭐ 4.7/5</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="kalki.jpeg">
+<div class="movie-info">
+<h3>Kalki 2898 AD</h3>
+<p>
+Futuristic science-fiction movie starring Prabhas.
+</p>
+<div class="rating">⭐ 4.8/5</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="mission impossible.jpeg">
+<div class="movie-info">
+<h3>Mission Impossible</h3>
+<p>
+Action-packed spy thriller starring Tom Cruise.
+</p>
+<div class="rating">⭐ 4.8/5</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="avatar.jpeg">
+<div class="movie-info">
+<h3>Avatar: Fire And Ash</h3>
+<p>
+Epic science-fiction adventure on Pandora.
+</p>
+<div class="rating">⭐ 4.7/5</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="final destination.jpeg">
+<div class="movie-info">
+<h3>Final Destination 5 (Bloodlines)</h3>
+<p>
+Suspense horror movie filled with twists.
+</p>
+<div class="rating">⭐ 4.5/5</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- Upcoming Movies -->
+<section>
+
+<h2>🎥 Upcoming Movies</h2>
+
+<div class="movies">
+
+
+
+<div class="movie-card">
+<img src="ramayana.jpeg">
+<div class="movie-info">
+<h3>Ramayana</h3>
+<p>
+Epic adaptation of India's greatest mythology.
+</p>
+<div class="rating">⭐ Expected 5/5</div>
+</div>
+</div>
+
+
+<div class="movie-card">
+<img src="spiderman.jpeg">
+<div class="movie-info">
+<h3>Spider-Man : Brand New Day</h3>
+<p>
+Peter Parker returns with a new adventure.
+</p>
+<div class="rating">⭐ Expected 4.9/5</div>
+</div>
+</div>
+
+<div class="movie-card">
+<img src="avengers.jpeg">
+<div class="movie-info">
+<h3>Avengers Secret Wars</h3>
+<p>
+Marvel's biggest crossover event.
+</p>
+<div class="rating">⭐ Expected 5/5</div>
+</div>
+</div>
+
+
+</section>
+
+<!-- Booking Section -->
+<section>
+
+<h2>🎟 Book Tickets</h2>
+
+<div class="booking">
+
+<label>Select Movie</label>
+<select id="movie">
+
+<option>Pushpa 2</option>
+<option>Stree 2</option>
+<option>Kalki 2898 AD</option>
+<option>Mission Impossible</option>
+<option>Avatar : Fire And Ash</option>
+<option>Final Destination 5 (Bloodlines)</option>
+<option>Ramayana</option>
+<option>Spider-Man : Brand New Day</option>
+<option>Avengers Secret Wars</option>
+
+
+</select>
+
+<label>Select Date</label>
+<input type="date" id="date">
+
+<label>Select Ticket Type</label>
+<select id="ticket">
+
+<option value="800">Regular - ₹800</option>
+<option value="1600">Premium - ₹1600</option>
+<option value="2000">VIP - ₹2000</option>
+
+</select>
+
+<label>Number of Tickets</label>
+<input type="number" id="quantity" value="1" min="1">
+
+<button onclick="bookTicket()">
+Book Now
+</button>
+
+<div id="result"></div>
+
+</div>
+
+</section>
+
+<footer>
+<h3>© 2026 Movie Ticket Booking Website</h3>
+<p>Book your favourite Hollywood and Indian movies online.</p>
+</footer>
+
+<script>
+
+function bookTicket(){
+
+let movie =
+document.getElementById("movie").value;
+
+let ticketPrice =
+parseInt(document.getElementById("ticket").value);
+
+let quantity =
+parseInt(document.getElementById("quantity").value);
+
+let total =
+ticketPrice * quantity;
+
+document.getElementById("result").innerHTML =
+`
+<h3>✅ Booking Successful</h3>
+
+<p><b>Movie:</b> ${movie}</p>
+
+<p><b>Tickets:</b> ${quantity}</p>
+
+<p><b>Total Amount:</b> ₹${total}</p>
+
+<p><b>Status:</b> Confirmed 🎉</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
