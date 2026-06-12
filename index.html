@@ -153,9 +153,7 @@ footer{
 <img src="pushpa2.jpeg">
 <div class="movie-info">
 <h3>Pushpa 2</h3>
-<p>
-Action thriller starring Allu Arjun as Pushpa Raj.
-</p>
+<p>Action thriller starring Allu Arjun as Pushpa Raj.</p>
 <div class="rating">⭐ 4.9/5</div>
 </div>
 </div>
@@ -164,9 +162,7 @@ Action thriller starring Allu Arjun as Pushpa Raj.
 <img src="stree2.jpeg">
 <div class="movie-info">
 <h3>Stree 2</h3>
-<p>
-Horror-comedy featuring Rajkummar Rao and Shraddha Kapoor.
-</p>
+<p>Horror-comedy featuring Rajkummar Rao and Shraddha Kapoor.</p>
 <div class="rating">⭐ 4.7/5</div>
 </div>
 </div>
@@ -175,9 +171,7 @@ Horror-comedy featuring Rajkummar Rao and Shraddha Kapoor.
 <img src="kalki.jpeg">
 <div class="movie-info">
 <h3>Kalki 2898 AD</h3>
-<p>
-Futuristic science-fiction movie starring Prabhas.
-</p>
+<p>Futuristic science-fiction movie starring Prabhas.</p>
 <div class="rating">⭐ 4.8/5</div>
 </div>
 </div>
@@ -186,9 +180,7 @@ Futuristic science-fiction movie starring Prabhas.
 <img src="mission impossible.jpeg">
 <div class="movie-info">
 <h3>Mission Impossible</h3>
-<p>
-Action-packed spy thriller starring Tom Cruise.
-</p>
+<p>Action-packed spy thriller starring Tom Cruise.</p>
 <div class="rating">⭐ 4.8/5</div>
 </div>
 </div>
@@ -197,9 +189,7 @@ Action-packed spy thriller starring Tom Cruise.
 <img src="avatar.jpeg">
 <div class="movie-info">
 <h3>Avatar: Fire And Ash</h3>
-<p>
-Epic science-fiction adventure on Pandora.
-</p>
+<p>Epic science-fiction adventure on Pandora.</p>
 <div class="rating">⭐ 4.7/5</div>
 </div>
 </div>
@@ -208,9 +198,7 @@ Epic science-fiction adventure on Pandora.
 <img src="final destination.jpeg">
 <div class="movie-info">
 <h3>Final Destination 5 (Bloodlines)</h3>
-<p>
-Suspense horror movie filled with twists.
-</p>
+<p>Suspense horror movie filled with twists.</p>
 <div class="rating">⭐ 4.5/5</div>
 </div>
 </div>
@@ -226,27 +214,20 @@ Suspense horror movie filled with twists.
 
 <div class="movies">
 
-
-
 <div class="movie-card">
 <img src="ramayana.jpeg">
 <div class="movie-info">
 <h3>Ramayana</h3>
-<p>
-Epic adaptation of India's greatest mythology.
-</p>
+<p>Epic adaptation of India's greatest mythology.</p>
 <div class="rating">⭐ Expected 5/5</div>
 </div>
 </div>
-
 
 <div class="movie-card">
 <img src="spiderman.jpeg">
 <div class="movie-info">
 <h3>Spider-Man : Brand New Day</h3>
-<p>
-Peter Parker returns with a new adventure.
-</p>
+<p>Peter Parker returns with a new adventure.</p>
 <div class="rating">⭐ Expected 4.9/5</div>
 </div>
 </div>
@@ -255,13 +236,12 @@ Peter Parker returns with a new adventure.
 <img src="avengers.jpeg">
 <div class="movie-info">
 <h3>Avengers Secret Wars</h3>
-<p>
-Marvel's biggest crossover event.
-</p>
+<p>Marvel's biggest crossover event.</p>
 <div class="rating">⭐ Expected 5/5</div>
 </div>
 </div>
 
+</div>
 
 </section>
 
@@ -274,7 +254,6 @@ Marvel's biggest crossover event.
 
 <label>Select Movie</label>
 <select id="movie">
-
 <option>Pushpa 2</option>
 <option>Stree 2</option>
 <option>Kalki 2898 AD</option>
@@ -284,8 +263,6 @@ Marvel's biggest crossover event.
 <option>Ramayana</option>
 <option>Spider-Man : Brand New Day</option>
 <option>Avengers Secret Wars</option>
-
-
 </select>
 
 <label>Select Date</label>
@@ -293,11 +270,9 @@ Marvel's biggest crossover event.
 
 <label>Select Ticket Type</label>
 <select id="ticket">
-
 <option value="800">Regular - ₹800</option>
 <option value="1600">Premium - ₹1600</option>
 <option value="2000">VIP - ₹2000</option>
-
 </select>
 
 <label>Number of Tickets</label>
@@ -320,33 +295,55 @@ Book Now
 
 <script>
 
+// Disable previous dates
+document.getElementById("date").min =
+new Date().toISOString().split("T")[0];
+
 function bookTicket(){
 
-let movie =
-document.getElementById("movie").value;
+    let movie =
+    document.getElementById("movie").value;
 
-let ticketPrice =
-parseInt(document.getElementById("ticket").value);
+    let ticketPrice =
+    parseInt(document.getElementById("ticket").value);
 
-let quantity =
-parseInt(document.getElementById("quantity").value);
+    let quantity =
+    parseInt(document.getElementById("quantity").value);
 
-let total =
-ticketPrice * quantity;
+    let selectedDate =
+    document.getElementById("date").value;
 
-document.getElementById("result").innerHTML =
-`
-<h3>✅ Booking Successful</h3>
+    // Date validation
+    if(selectedDate === ""){
+        alert("Please select a date before booking.");
+        return;
+    }
 
-<p><b>Movie:</b> ${movie}</p>
+    let today = new Date();
+    today.setHours(0,0,0,0);
 
-<p><b>Tickets:</b> ${quantity}</p>
+    let bookingDate = new Date(selectedDate);
 
-<p><b>Total Amount:</b> ₹${total}</p>
+    if(bookingDate < today){
+        alert("You cannot book tickets for past dates.");
+        return;
+    }
 
-<p><b>Status:</b> Confirmed 🎉</p>
-`;
+    let total = ticketPrice * quantity;
 
+    document.getElementById("result").innerHTML = `
+    <h3>✅ Booking Successful</h3>
+
+    <p><b>Movie:</b> ${movie}</p>
+
+    <p><b>Date:</b> ${selectedDate}</p>
+
+    <p><b>Tickets:</b> ${quantity}</p>
+
+    <p><b>Total Amount:</b> ₹${total}</p>
+
+    <p><b>Status:</b> Confirmed 🎉</p>
+    `;
 }
 
 </script>
